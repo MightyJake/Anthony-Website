@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Reading Comprehension Assessment — Form RC-7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@400;600&display=swap" />
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --ink: #1f2a37;
+      --muted: #5b6776;
+      --line: #dde3ea;
+      --brand: #2f6f8f;
+      --brand-dark: #1f4f68;
+      --soft: #eaf2f6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+    }
+    .bar {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--brand-dark);
+      letter-spacing: 0.2px;
+    }
+    .logo small {
+      display: block;
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0;
+    }
+    .participant {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: right;
+    }
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+    .progress {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .track {
+      height: 6px;
+      background: var(--line);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .track span {
+      display: block;
+      height: 100%;
+      width: 60%;
+      background: var(--brand);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: 22px;
+      margin: 0 0 4px;
+    }
+    .sub {
+      color: var(--muted);
+      margin: 0 0 16px;
+      font-size: 14px;
+    }
+    .instructions {
+      background: var(--soft);
+      border-left: 4px solid var(--brand);
+      padding: 12px 16px;
+      border-radius: 4px;
+      font-size: 15px;
+    }
+    .instructions ol { margin: 6px 0 0; padding-left: 20px; }
+    .passage-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .passage {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 19px;
+      line-height: 1.75;
+    }
+    .passage h2 {
+      font-size: 24px;
+      margin: 0 0 16px;
+      text-align: center;
+    }
+    .passage p { margin: 0 0 1em; }
+    .questions {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .questions h3 {
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+    .questions ol { margin: 0; padding-left: 24px; }
+    .questions li { margin-bottom: 0.4em; }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 0 16px 32px;
+    }
+    @media (max-width: 560px) {
+      .participant { display: none; }
+      .card { padding: 18px; }
+      .passage { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div class="logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="15" fill="#2f6f8f" />
+          <path d="M9 17c0-5 3-8 7-8s7 3 7 7c0 3-2 4-3 5v3h-6v-3c-2-1-5-1-5-4z" fill="#fff" />
+        </svg>
+        <div>
+          Center for Cognitive &amp; Language Studies
+          <small>Reading Processes Research Group</small>
+        </div>
+      </div>
+      <div class="participant">Participant ID: <strong>P-20417</strong><br />Session 2 · Form RC-7</div>
+    </div>
+  </header>
+
+  <main>
+    <div id="assessment">
+      <div class="progress"><span>Section 3 of 5 — Reading Comprehension</span><span>60%</span></div>
+      <div class="track"><span></span></div>
+
+      <div class="card">
+        <h1>Reading Comprehension Assessment</h1>
+        <p class="sub">Estimated time: 2–3 minutes</p>
+        <div class="instructions">
+          <strong>Instructions</strong>
+          <ol>
+            <li>Read the passage below once, at your normal reading speed.</li>
+            <li>Read the passage aloud so the researcher can follow along.</li>
+            <li>Let the researcher know when you have finished reading.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="passage-label">Passage 3</div>
+        <div class="passage">
+<!--PASSAGE-->
+          <h2>The Red Kite</h2>
+          <p>Sam has a red kite. It has a long blue tail and a picture of a yellow sun in the middle. Sam got the kite from his grandma on his birthday.</p>
+          <p>On Saturday, Sam and his dad went to the park. The sky was bright and the wind was strong. Sam held the string tight in his hand. He ran fast across the grass, and the kite went up, up, up into the sky.</p>
+          <p>"Look, Dad!" said Sam. "My kite is flying!"</p>
+          <p>"Good job!" said Dad. "Hold on to the string. Do not let go."</p>
+          <p>The kite danced in the wind. It went left and then right. A little dog barked at it and ran in circles. Two girls on a bench stopped to watch. Sam felt proud.</p>
+          <p>Then the wind stopped. The kite came down, down, down. It landed in a big tree at the end of the park. The string was stuck on a branch, and the tail hung down like a blue snake.</p>
+          <p>Sam was sad. "My kite is lost," he said.</p>
+          <p>"Not yet," said Dad. He looked around and found a long stick under the tree. He reached up high and pulled on the string. The branch shook, and the kite fell out of the tree and into Sam's arms.</p>
+          <p>Sam smiled and said, "Thank you, Dad. Let's try again!"</p>
+          <p>This time, Sam ran slower. The kite went up again, higher than before. Sam and his dad stayed at the park until the sun went down.</p>
+          <div class="questions">
+            <h3>Questions</h3>
+            <ol>
+              <li>What color is Sam's kite?</li>
+              <li>Where did Sam and his dad go?</li>
+              <li>Where did the kite land?</li>
+              <li>How did Dad get the kite back?</li>
+            </ol>
+          </div>
+<!--/PASSAGE-->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © 2026 Center for Cognitive &amp; Language Studies · Protocol #CLS-2291 · For research use only
+  </footer>
+
+</body>
+</html>
