@@ -211,27 +211,23 @@
 
   /* gallery carousel — shown to visitors; admins get the grid above for editing */
   .gallery.is-carousel {
-    display: block; overflow: hidden;
+    display: block; overflow-x: auto; overflow-y: hidden;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    cursor: grab; user-select: none;
     width: 100vw; margin-left: calc(50% - 50vw);
     -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
             mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
   }
+  .gallery.is-carousel::-webkit-scrollbar { display: none; }
+  .gallery.is-carousel.is-dragging { cursor: grabbing; }
+  .gallery.is-carousel img { -webkit-user-drag: none; }
   .gallery-track {
     display: flex; align-items: flex-start; width: max-content;
-    animation: gallery-scroll 60s linear infinite;
   }
   .gallery.is-carousel figure {
     flex: 0 0 auto; width: clamp(230px, 30vw, 360px); margin-right: 18px;
   }
   .gallery.is-carousel figure img { height: auto; }
-  @keyframes gallery-scroll {
-    from { transform: translateX(0); }
-    to   { transform: translateX(-50%); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .gallery.is-carousel { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    .gallery-track { animation: none; }
-  }
 
   /* gallery admin */
   .gallery-add {
@@ -532,11 +528,6 @@
           <path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/>
         </svg>
       </a>
-      <a href="https://www.venmo.com/u/OrciMagic" target="_blank" rel="noopener noreferrer" aria-label="Venmo" title="Venmo">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path fill-rule="evenodd" d="M5 2h14a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Zm2 5.6 3.5 9.4h3L17 7.6h-2.9L12 14.2 9.9 7.6H7Z"/>
-        </svg>
-      </a>
     </div>
   </div>
 </section>
@@ -734,6 +725,7 @@
 
   function renderGallery() {
     galleryGrid.classList.toggle('is-admin', isAdmin);
+    stopCarousel(); carouselState = null;
     const addTile = isAdmin
       ? `<div class="gallery-add" id="galleryAddTile" role="button" tabindex="0" title="Upload images" aria-label="Upload images"><div><div class="plus">+</div><div class="lbl">Upload</div></div></div>`
       : '';
@@ -765,8 +757,83 @@
     // identical halves so the -50% keyframe loop is seamless.
     const half = figures.repeat(Math.max(1, Math.ceil(4 / galleryImages.length)));
     const seconds = galleryImages.length * Math.max(1, Math.ceil(4 / galleryImages.length)) * 7;
-    galleryGrid.innerHTML = `<div class="gallery-track" style="animation-duration:${seconds}s">${half}${half}</div>`;
+    galleryGrid.innerHTML = `<div class="gallery-track">${half}${half}</div>`;
+    startCarousel(seconds);
   }
+
+  // Carousel: auto-scrolls, but visitors can also swipe, trackpad-scroll or
+  // click-and-drag through it. Auto-scroll pauses on hover / interaction.
+  let carouselRaf = null;
+  let carouselState = null;
+  let suppressClick = false;
+
+  function stopCarousel() {
+    if (carouselRaf) cancelAnimationFrame(carouselRaf);
+    carouselRaf = null;
+  }
+
+  function startCarousel(secondsPerLoop) {
+    stopCarousel();
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const st = carouselState = { pos: galleryGrid.scrollLeft, last: null, hover: false, lastInteract: 0, secondsPerLoop };
+    const halfWidth = () => galleryGrid.querySelector('.gallery-track').scrollWidth / 2;
+
+    const tick = (now) => {
+      if (carouselState !== st || !galleryGrid.classList.contains('is-carousel')) return;
+      const dt = st.last == null ? 0 : Math.min(now - st.last, 100);
+      st.last = now;
+      const half = halfWidth();
+      const paused = reduceMotion || st.hover || drag.active || (now - st.lastInteract < 2500);
+      if (paused) {
+        st.pos = galleryGrid.scrollLeft;
+      } else if (half > 0) {
+        st.pos += (half / st.secondsPerLoop) * (dt / 1000);
+      }
+      // Wrap seamlessly between the two identical halves, in either direction.
+      if (half > 0) {
+        if (st.pos >= half) st.pos -= half;
+        else if (st.pos < 1) st.pos += half;
+        if (Math.abs(galleryGrid.scrollLeft - st.pos) >= 0.5) galleryGrid.scrollLeft = st.pos;
+      }
+      carouselRaf = requestAnimationFrame(tick);
+    };
+    carouselRaf = requestAnimationFrame(tick);
+  }
+
+  const drag = { active: false, startX: 0, startScroll: 0, moved: 0 };
+  const markInteract = () => { if (carouselState) carouselState.lastInteract = performance.now(); };
+
+  galleryGrid.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && carouselState) carouselState.hover = true; });
+  galleryGrid.addEventListener('pointerleave', () => { if (carouselState) carouselState.hover = false; });
+  galleryGrid.addEventListener('wheel', markInteract, { passive: true });
+  galleryGrid.addEventListener('dragstart', (e) => { if (galleryGrid.classList.contains('is-carousel')) e.preventDefault(); });
+  galleryGrid.addEventListener('touchstart', markInteract, { passive: true });
+  galleryGrid.addEventListener('touchmove', markInteract, { passive: true });
+
+  // Mouse click-and-drag (touch devices already scroll natively).
+  galleryGrid.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || !galleryGrid.classList.contains('is-carousel')) return;
+    drag.active = true; drag.startX = e.clientX; drag.startScroll = galleryGrid.scrollLeft; drag.moved = 0;
+    galleryGrid.classList.add('is-dragging');
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!drag.active) return;
+    const dx = e.clientX - drag.startX;
+    drag.moved = Math.max(drag.moved, Math.abs(dx));
+    const half = galleryGrid.querySelector('.gallery-track')?.scrollWidth / 2 || 0;
+    let target = drag.startScroll - dx;
+    if (half > 0) target = ((target % half) + half) % half || half; // keep looping while dragging
+    galleryGrid.scrollLeft = target;
+    markInteract();
+  });
+  window.addEventListener('pointerup', () => {
+    if (!drag.active) return;
+    drag.active = false;
+    galleryGrid.classList.remove('is-dragging');
+    // A real drag shouldn't also open the lightbox.
+    if (drag.moved > 5) { suppressClick = true; setTimeout(() => { suppressClick = false; }, 0); }
+    markInteract();
+  });
 
   async function loadGallery() {
     if (!sb) { galleryGrid.innerHTML = '<div class="gallery-empty">Photos coming soon.</div>'; return; }
@@ -941,7 +1008,7 @@
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightboxImg');
   galleryGrid.addEventListener('click', (e) => {
-    if (e.target.closest('.img-del')) return;
+    if (suppressClick || e.target.closest('.img-del')) return;
     const img = e.target.closest('img');
     if (!img) return;
     lightboxImg.src = img.src;
