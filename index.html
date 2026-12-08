@@ -306,6 +306,8 @@
   .contact-wrap { max-width: 640px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 44px; box-shadow: var(--shadow); }
   .field { margin-bottom: 20px; }
   .field label { display: block; font-size: 0.82rem; letter-spacing: 0.05em; margin-bottom: 7px; color: var(--ink-soft); }
+  .req { color: var(--accent); }
+  .form-note { margin-top: 10px; font-size: 0.8rem; color: var(--ink-soft); }
   .field input, .field textarea, .field select {
     width: 100%; padding: 13px 16px; background: var(--bg); border: 1px solid var(--border);
     border-radius: 10px; color: var(--ink); font-family: 'Outfit', sans-serif; font-size: 0.95rem; transition: border 0.2s;
@@ -325,6 +327,9 @@
   .footer-logo { height: 40px; color: var(--ink); margin-bottom: 14px; }
   .footer-logo svg { height: 100%; fill: currentColor; }
   footer p { color: var(--ink-soft); font-size: 0.85rem; margin: 0; }
+  footer p.footer-credit { margin-top: 6px; font-size: 0.75rem; opacity: .8; }
+  .footer-credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .footer-credit a:hover { color: var(--ink); }
 
   /* ---------- SOCIAL ---------- */
   .btn-with-icon { display: inline-flex; align-items: center; gap: 9px; }
@@ -437,7 +442,15 @@
     <img src="imgs/Anthony_Stage.png" alt="Anthony performing on stage">
   </figure>
   <!-- EDIT: replace with Anthony's own bio -->
-  <p class="hero-text">Anthony is a Sacramento-based close-up magician with over a decade of experience in close-up sleight of hand magic and mentalism, bringing personal, impossible moments to your events.</p>
+  <p class="hero-text">
+  I'm Anthony, a Sacramento-based magician with over a decade of experience performing. My background is in computer science, so I've always loved problem solving and puzzles, and to me magic is the ultimate puzzle: how do you make the impossible seem possible?
+  <br>
+  <br>
+  I specialize in close-up sleight of hand magic that often happens right in your own hands, along with a touch of mentalism. I've performed at many weddings, corporate events, and other private celebrations throughout the Sacramento area.
+  <br>
+  <br>
+  Nothing makes me happier than sharing what I love with other people so I'd love to add a little mystery and wonder to your next event.
+  </p>
   <div class="hero-cta">
     <a href="#contact" class="btn btn-primary">Book a Show</a>
   </div>
@@ -481,13 +494,14 @@
       <!-- Honeypot: hidden from humans; bots that fill it are dropped by Formspree. -->
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
       <input type="hidden" name="_subject" value="New booking inquiry — Anthony Orciuoli">
-      <div class="field"><label for="cName">Name</label><input type="text" id="cName" name="name" placeholder="Your name" required></div>
-      <div class="field"><label for="cEmail">Email</label><input type="email" id="cEmail" name="email" placeholder="you@email.com" required></div>
+      <div class="field"><label for="cName">Name <span class="req" aria-hidden="true">*</span></label><input type="text" id="cName" name="name" placeholder="Your name" required></div>
+      <div class="field"><label for="cEmail">Email <span class="req" aria-hidden="true">*</span></label><input type="email" id="cEmail" name="email" placeholder="you@email.com" required></div>
       <div class="field"><label for="cType">Event type</label>
-        <select id="cType" name="event-type"><option>Private Event</option><option>Birthday Party</option><option>Corporate Event</option><option>Wedding</option><option>Other</option></select>
+        <input type="text" id="cType" name="event-type" placeholder="Birthday Party, Corporate Event, Wedding, etc.">
       </div>
-      <div class="field"><label for="cMsg">Message</label><textarea id="cMsg" name="message" placeholder="Tell me about your event…" required></textarea></div>
-      <button type="submit" class="btn btn-primary" id="contactSend" style="width:100%">Send Inquiry</button>
+      <div class="field"><label for="cMsg">Message <span class="req" aria-hidden="true">*</span></label><textarea id="cMsg" name="message" placeholder="Tell me about your event…" required></textarea></div>
+      <button type="submit" class="btn btn-primary" id="contactSend" style="width:100%">Submit</button>
+      <p class="form-note"><span class="req">*</span> Required fields</p>
       <div class="form-msg" id="formMsg"></div>
     </form>
 
@@ -533,6 +547,7 @@
     <div class="footer-bottom">
       <div class="footer-logo"><svg><use href="#amlogo"/></svg></div>
       <p>&copy; <span id="yr"></span> Anthony Orciuoli · Will Wonders Never Cease</p>
+      <p class="footer-credit">Site &amp; logo by <a href="https://jakefischer.net/" target="_blank" rel="noopener">Jacob Fischer</a></p>
     </div>
   </div>
 
