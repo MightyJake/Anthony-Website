@@ -571,7 +571,7 @@
           <path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/>
         </svg>
       </a>
-      <a href="https://venmo.com/u/Anthony-Orciuoli" target="_blank" rel="noopener noreferrer" aria-label="Venmo" title="Venmo">
+      <a href="https://www.venmo.com/u/OrciMagic" target="_blank" rel="noopener noreferrer" aria-label="Venmo" title="Venmo">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path fill-rule="evenodd" d="M5 2h14a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Zm2 5.6 3.5 9.4h3L17 7.6h-2.9L12 14.2 9.9 7.6H7Z"/>
         </svg>
@@ -657,25 +657,18 @@
 
   // ── ADMIN UI VISIBILITY ────────────────────────────────────────────────────
   // The footer admin strip is hidden for everyone by default. It reveals when the
-  // URL carries #admin (bookmark yoursite.com/#admin), and that choice is
-  // remembered on this browser via localStorage so the hash isn't needed on
-  // later visits. Logging out forgets it again. This is cosmetic only — real
-  // access still requires a valid Supabase login.
+  // URL carries #admin (bookmark yoursite.com/#admin) or while logged in.
+  // Nothing is remembered, so the plain URL never shows it. This is cosmetic
+  // only — real access still requires a valid Supabase login.
   const footerAdmin = document.getElementById('footerAdmin');
+  // clear the flag older versions of this page stored
+  try { localStorage.removeItem('amAdminUI'); } catch (e) {}
   function adminUiUnlocked() {
-    try {
-      if (location.hash.toLowerCase() === '#admin') {
-        localStorage.setItem('amAdminUI', '1');
-        return true;
-      }
-      return localStorage.getItem('amAdminUI') === '1';
-    } catch (e) {
-      return location.hash.toLowerCase() === '#admin';
-    }
+    return location.hash.toLowerCase() === '#admin';
   }
   window.addEventListener('hashchange', () => {
-    if (location.hash.toLowerCase() === '#admin') {
-      applyAuthUI();
+    applyAuthUI();
+    if (adminUiUnlocked()) {
       footerAdmin.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   });
@@ -769,7 +762,6 @@
   document.getElementById('logoutBtn').addEventListener('click', async () => {
     if (sb) await sb.auth.signOut();
     isAdmin = false;
-    try { localStorage.removeItem('amAdminUI'); } catch (e) {}
     applyAuthUI();
   });
 
