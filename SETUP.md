@@ -71,7 +71,8 @@ A hidden honeypot field (`_gotcha`) is already wired for spam protection.
    ```
 
 Anthony logs in via the site-admin strip in the footer (reveal it by visiting
-`yoursite.com/#admin`), then adds/deletes shows. Changes persist in the database
+`yoursite.com/#admin`), then adds/deletes shows on the Events page (`yoursite.com/events/`,
+which also has its own login at `yoursite.com/events/#admin`). Changes persist in the database
 and are visible to every visitor.
 
 ### d. Gallery image manager (Storage + table)

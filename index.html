@@ -173,9 +173,9 @@
 
   /* ---------- SECTIONS ---------- */
   section.block { padding: 90px 0; position: relative; }
-  /* #events + #gallery share one colour, as do #reviews + #contact — collapse the
-     doubled padding between each pair so they don't leave a flat empty band */
-  #gallery, #contact { padding-top: 0; }
+  /* #reviews + #contact share one colour — collapse the doubled padding
+     between them so they don't leave a flat empty band */
+  #contact { padding-top: 0; }
   /* the gallery→reviews boundary changes colour, so keep clear breathing room there */
   #reviews { padding-top: 64px; }
   /* social links end this section — no need for a full 90px below them */
@@ -195,46 +195,6 @@
     transform: translate(-50%, -50%); background: var(--bg); padding: 0 8px;
     color: var(--accent); font-size: 0.7rem;
   }
-
-  /* ---------- EVENTS ---------- */
-  .event-list { display: flex; flex-direction: column; gap: 14px; max-width: 800px; margin: 0 auto; }
-  .event-item {
-    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-    padding: 22px 26px; display: flex; align-items: center; gap: 24px;
-    box-shadow: var(--shadow); transition: transform 0.2s;
-  }
-  .event-item:hover { transform: translateX(4px); }
-  .event-date {
-    text-align: center; flex-shrink: 0; min-width: 64px;
-    border-right: 1px solid var(--border); padding-right: 22px;
-  }
-  .event-date .day { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; line-height: 1; }
-  .event-date .mon { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); }
-  .event-body { flex: 1; }
-  .event-body h3 { font-size: 1.4rem; margin-bottom: 2px; }
-  .event-body p { color: var(--ink-soft); font-size: 0.9rem; }
-  .event-del { background: none; border: none; color: var(--ink-soft); cursor: pointer; font-size: 1.2rem; opacity: 0; transition: opacity 0.2s, color 0.2s; }
-  .event-item:hover .event-del { opacity: 1; }
-  .event-del:hover { color: #c0392b; }
-  .empty-note { text-align: center; color: var(--ink-soft); font-style: italic; padding: 30px; font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; }
-
-  /* inline "+ Add show" card (admin only) */
-  .event-add {
-    background: var(--card); border: 1px dashed var(--accent); border-radius: 14px;
-    padding: 16px 20px; display: grid; grid-template-columns: 150px 1fr 1fr auto; gap: 10px; align-items: center;
-    animation: rise 0.3s ease;
-  }
-  .event-add input {
-    width: 100%; padding: 11px 14px; background: var(--bg); border: 1px solid var(--border);
-    border-radius: 10px; color: var(--ink); font-family: 'Outfit', sans-serif; font-size: 0.92rem;
-  }
-  .event-add input:focus { outline: none; border-color: var(--accent); }
-  .add-btn {
-    flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; border: none; cursor: pointer;
-    background: var(--accent); color: var(--on-accent); font-size: 1.6rem; line-height: 1;
-    display: grid; place-items: center; transition: transform 0.2s, box-shadow 0.2s;
-  }
-  .add-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
 
   /* ---------- GALLERY ---------- */
   .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -410,7 +370,6 @@
     .menu-toggle { display: block; }
     .gallery { grid-template-columns: repeat(2, 1fr); }
     .admin-row { grid-template-columns: 1fr; }
-    .event-item { flex-wrap: wrap; }
   }
   @media (max-width: 480px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
 </style>
@@ -459,10 +418,10 @@
   <div class="nav-inner">
     <a href="#top" class="nav-logo" aria-label="Anthony Orciuoli home"><svg><use href="#amlogo"/></svg></a>
     <div class="nav-links" id="navLinks">
-      <a href="#events">Events</a>
       <a href="#gallery">Gallery</a>
       <a href="#reviews">Reviews</a>
       <a href="#contact">Contact</a>
+      <a href="events/">Events</a>
       <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">☾</button>
     </div>
     <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
@@ -480,21 +439,8 @@
   <p class="hero-text">Anthony is a Sacramento-based close-up magician with over a decade of experience in close-up sleight of hand magic and mentalism, bringing personal, impossible moments to your events.</p>
   <div class="hero-cta">
     <a href="#contact" class="btn btn-primary">Book a Show</a>
-    <a href="#gallery" class="btn btn-ghost">View Gallery</a>
   </div>
 </header>
-
-<!-- EVENTS -->
-<section class="block" id="events" style="background:var(--bg-alt)">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Where to find me</span>
-      <h2>Upcoming Events</h2>
-      <div class="divider"></div>
-    </div>
-    <div class="event-list" id="eventList"></div>
-  </div>
-</section>
 
 <!-- GALLERY -->
 <section class="block" id="gallery" style="background:var(--bg-alt)">
@@ -603,7 +549,7 @@
       <!-- Logged in: status + log out -->
       <div class="admin-status" id="adminStatus">
         <span class="dot">●</span>
-        <span>Admin mode — manage events &amp; gallery above.</span>
+        <span>Admin mode — manage gallery &amp; reviews above.</span>
         <button type="button" class="btn btn-ghost" id="logoutBtn">Log out</button>
       </div>
     </div>
@@ -649,10 +595,6 @@
 
   document.getElementById('yr').textContent = new Date().getFullYear();
 
-  // ── EVENTS (Supabase-backed) ────────────────────────────────────────────────
-  const eventList = document.getElementById('eventList');
-  const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-  let events = [];
   let isAdmin = false;
 
   // ── ADMIN UI VISIBILITY ────────────────────────────────────────────────────
@@ -675,62 +617,6 @@
 
   function escapeHtml(s) { return (s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-  function renderEvents() {
-    const sorted = events.slice().sort((a, b) => (a.event_date || '').localeCompare(b.event_date || ''));
-    let html = sorted.map(ev => {
-      const d = ev.event_date ? new Date(ev.event_date + 'T00:00:00') : null;
-      const day = d ? d.getDate() : '?';
-      const mon = d ? MONTHS[d.getMonth()] : '';
-      const del = isAdmin ? `<button class="event-del" data-id="${ev.id}" title="Delete">&times;</button>` : '';
-      return `<div class="event-item">
-        <div class="event-date"><div class="day">${day}</div><div class="mon">${mon}</div></div>
-        <div class="event-body"><h3>${escapeHtml(ev.title)}</h3><p>${escapeHtml(ev.venue || '')}</p></div>
-        ${del}</div>`;
-    }).join('');
-    if (!sorted.length && !isAdmin) {
-      html = '<div class="empty-note">No shows on the calendar just yet — check back soon.</div>';
-    }
-    if (isAdmin) {
-      // Inline "+ Add show" card merged into the list
-      html += `<div class="event-add">
-        <input type="date" id="evDate" aria-label="Date">
-        <input type="text" id="evTitle" placeholder="Show title" aria-label="Title">
-        <input type="text" id="evVenue" placeholder="Venue / time" aria-label="Venue / time">
-        <button class="add-btn" id="evAdd" title="Add show" aria-label="Add show">+</button>
-      </div>`;
-    }
-    eventList.innerHTML = html;
-    eventList.querySelectorAll('.event-del').forEach(b => b.addEventListener('click', () => deleteEvent(b.dataset.id)));
-    const addBtn = document.getElementById('evAdd');
-    if (addBtn) addBtn.addEventListener('click', addEvent);
-  }
-
-  async function addEvent() {
-    if (!sb) return;
-    const event_date = document.getElementById('evDate').value;
-    const title = document.getElementById('evTitle').value.trim();
-    const venue = document.getElementById('evVenue').value.trim();
-    if (!title || !event_date) { alert('Please add at least a date and a title.'); return; }
-    const { error } = await sb.from('events').insert({ event_date, title, venue });
-    if (error) { console.error('insert failed', error); alert('Could not add that event.'); return; }
-    await loadEvents();
-  }
-
-  async function loadEvents() {
-    if (!sb) { eventList.innerHTML = '<div class="empty-note">Events appear here once the booking backend is connected.</div>'; return; }
-    const { data, error } = await sb.from('events').select('*').order('event_date', { ascending: true });
-    if (error) { console.error('load events failed', error); eventList.innerHTML = '<div class="empty-note">Could not load events right now.</div>'; return; }
-    events = data || [];
-    renderEvents();
-  }
-
-  async function deleteEvent(id) {
-    if (!sb) return;
-    const { error } = await sb.from('events').delete().eq('id', id);
-    if (error) { console.error('delete failed', error); alert('Could not delete that event.'); return; }
-    await loadEvents();
-  }
-
   // ── ADMIN AUTH (Supabase, footer login) ────────────────────────────────────
   const loginErr = document.getElementById('loginErr');
   const adminLoginForm = document.getElementById('adminLoginForm');
@@ -741,7 +627,6 @@
     footerAdmin.hidden = !(isAdmin || adminUiUnlocked());
     adminLoginForm.style.display = isAdmin ? 'none' : 'flex';
     adminStatus.style.display = isAdmin ? 'flex' : 'none';
-    renderEvents();
     renderGallery();
     renderReviews();
   }
@@ -1054,7 +939,6 @@
       const { data } = await sb.auth.getSession();
       isAdmin = !!(data && data.session);
     }
-    await loadEvents();
     await loadGallery();
     await loadReviews();
     applyAuthUI();
