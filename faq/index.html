@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>FAQ — Anthony Orciuoli</title>
+  <meta name="description" content="Frequently asked questions about booking Sacramento close-up magician Anthony Orciuoli." />
+
+  <link rel="icon" type="image/svg+xml" href="../imgs/favicon.svg" />
+  <meta name="theme-color" content="#001737" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&display=swap"
+  />
+
+<style>
+  :root {
+    --navy: #001737;
+    --navy-soft: #1a2c4a;
+    --bg: #f4f1ea;
+    --bg-alt: #ebe6db;
+    --ink: #001737;
+    --ink-soft: #4a5568;
+    --card: #ffffff;
+    --border: rgba(0, 23, 55, 0.12);
+    --accent: #001737;
+    --on-accent: #f4f1ea;
+    --shadow: 0 8px 30px rgba(0, 23, 55, 0.08);
+    --shadow-lg: 0 20px 60px rgba(0, 23, 55, 0.14);
+  }
+  [data-theme="dark"] {
+    --bg: #050b1a;
+    --bg-alt: #0a1428;
+    --ink: #e9eef7;
+    --ink-soft: #95a3bd;
+    --card: #0d1a33;
+    --border: rgba(233, 238, 247, 0.12);
+    --accent: #e9eef7;
+    --on-accent: #001737;
+    --shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.55);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.4s ease, color 0.4s ease;
+    overflow-x: hidden;
+  }
+
+  /* subtle starfield texture */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, var(--border), transparent),
+      radial-gradient(1px 1px at 70% 60%, var(--border), transparent),
+      radial-gradient(1px 1px at 40% 80%, var(--border), transparent),
+      radial-gradient(2px 2px at 85% 20%, var(--border), transparent);
+    background-size: 100% 100%;
+    opacity: 0.5;
+  }
+
+  h1, h2, h3, .display {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+  /* ---------- NAV ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px; max-width: 1100px; margin: 0 auto;
+  }
+  .nav-logo { height: 34px; color: var(--ink); display: flex; align-items: center; }
+  .nav-logo svg { height: 100%; width: auto; fill: currentColor; }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a {
+    color: var(--ink-soft); text-decoration: none; font-size: 0.9rem;
+    font-weight: 400; letter-spacing: 0.02em; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .theme-btn {
+    background: none; border: 1px solid var(--border); color: var(--ink);
+    width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+    display: grid; place-items: center; transition: all 0.25s; font-size: 1rem;
+  }
+  .theme-btn:hover { background: var(--card); transform: rotate(20deg); }
+  .menu-toggle { display: none; background: none; border: none; color: var(--ink); cursor: pointer; }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+  .btn {
+    padding: 13px 30px; border-radius: 100px; font-family: 'Outfit', sans-serif;
+    font-size: 0.92rem; font-weight: 500; letter-spacing: 0.03em; cursor: pointer;
+    text-decoration: none; display: inline-block; transition: all 0.25s; border: 1px solid var(--accent);
+  }
+  .btn-primary { background: var(--accent); color: var(--on-accent); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .btn-ghost { background: transparent; color: var(--ink); }
+  .btn-ghost:hover { background: var(--card); transform: translateY(-2px); }
+
+  /* ---------- SECTIONS ---------- */
+  section.block { padding: 90px 0; position: relative; }
+  .section-head { text-align: center; margin-bottom: 50px; }
+  .section-head .eyebrow {
+    font-size: 0.78rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--ink-soft); display: block; margin-bottom: 10px;
+  }
+  .section-head h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+  .divider {
+    width: 60px; height: 1px; background: var(--accent); margin: 18px auto 0;
+    position: relative;
+  }
+  .divider::after {
+    content: "✦"; position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%); background: var(--bg); padding: 0 8px;
+    color: var(--accent); font-size: 0.7rem;
+  }
+
+
+  /* ---------- FOOTER ---------- */
+  footer { padding: 34px 0 0; border-top: 1px solid var(--border); text-align: center; }
+  .footer-bottom { padding-bottom: 28px; }
+  .footer-logo { height: 40px; color: var(--ink); margin-bottom: 14px; }
+  .footer-logo svg { height: 100%; fill: currentColor; }
+  footer p { color: var(--ink-soft); font-size: 0.85rem; margin: 0; }
+
+
+  /* ---------- FAQ ---------- */
+  #faq { padding-top: 70px; min-height: 60vh; }
+  .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  .faq-item {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    box-shadow: var(--shadow); overflow: hidden; transition: box-shadow 0.25s;
+  }
+  .faq-item[open] { box-shadow: var(--shadow-lg); }
+  .faq-item summary {
+    --icon-right: 26px;
+    list-style: none; cursor: pointer; padding: 22px 26px; position: relative;
+    display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.35rem; line-height: 1.25;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  /* circle */
+  .faq-item summary::after {
+    content: ""; flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%;
+    border: 1px solid var(--border); transition: background 0.25s;
+  }
+  .faq-item summary:hover::after { background: var(--bg); }
+  /* down arrow inside the circle — flips up when the answer is open */
+  .faq-item summary::before {
+    content: ""; position: absolute; top: 50%; right: calc(var(--icon-right) + 12px);
+    width: 8px; height: 8px; color: var(--ink-soft);
+    border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+    transform: translateY(-75%) rotate(45deg);
+    transition: transform 0.3s, color 0.25s;
+  }
+  .faq-item summary:hover::before { color: var(--ink); }
+  .faq-item[open] summary::before { transform: translateY(-25%) rotate(225deg); }
+  .faq-item summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 14px; }
+  .faq-answer {
+    padding: 0 26px 24px; color: var(--ink-soft); font-size: 0.98rem; line-height: 1.7;
+    animation: rise 0.35s cubic-bezier(.16,1,.3,1) both;
+  }
+  .faq-answer p + p { margin-top: 10px; }
+  .faq-answer a { color: var(--ink); }
+
+  @media (max-width: 760px) {
+    .nav-links { position: fixed; inset: 60px 0 auto 0; flex-direction: column; background: var(--bg); padding: 24px; border-bottom: 1px solid var(--border); display: none; }
+    .nav-links.open { display: flex; }
+    .menu-toggle { display: block; }
+    .faq-item summary { --icon-right: 18px; padding: 18px 18px; font-size: 1.2rem; }
+    .faq-answer { padding: 0 18px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- reusable logo symbol (inherits currentColor) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="amlogo" viewBox="0 0 329.28 93.52">
+    <g fill="currentColor">
+    <g>
+      <g>
+        <path d="M43.34,0C19.44,0,0,19.44,0,43.34c0,9.29,2.95,17.91,7.95,24.97,2.09-2.91,4.15-5.84,6.15-8.79,1.05-1.54,2.09-3.12,3.13-4.7-1.55-3.51-2.42-7.4-2.42-11.48,0-15.73,12.8-28.52,28.52-28.52s28.52,12.8,28.52,28.52-12.8,28.52-28.52,28.52c-1.32,0-2.61-.1-3.88-.27-.8,1.2-1.58,2.38-2.36,3.53-2.18,3.22-4.43,6.41-6.71,9.58,4.09,1.28,8.44,1.98,12.95,1.98,23.9,0,43.34-19.44,43.34-43.34S67.24,0,43.34,0Z"/>
+        <path d="M43.34,53.68c2.4,3.94,4.89,7.83,7.4,11.68,4.94-1.67,9.14-4.94,11.97-9.21-4.46-6.87-8.76-13.92-12.82-21.05-1.34-2.35-3.84-3.81-6.55-3.81s-5.21,1.45-6.55,3.81c-5.44,9.55-11.3,18.97-17.43,27.99-4.74,6.99-9.75,13.88-14.89,20.54,3.62,3.49,7.7,6.51,12.15,8.94,5.26-6.82,10.37-13.87,15.22-21.01,3.95-5.82,7.8-11.8,11.5-17.87Z"/>
+        <path d="M65.53,86.59c1.49,2.01,3,4,4.52,5.98,4.46-2.42,8.54-5.44,12.16-8.94-1.51-1.96-3.01-3.94-4.49-5.93-3.56,3.56-7.67,6.56-12.19,8.89Z"/>
+      </g>
+      <g>
+        <path d="M98.04,40.68L112.95,2.03h8.34l15.13,38.64h-8.94l-2.76-7.23v.11h-15.18v-.11l-2.65,7.23h-8.83ZM111.85,26.55h10.43l-5.13-15.46-5.3,15.46Z"/>
+        <path d="M140.16,12.36h8.23v3.87c2.37-3.31,5.36-4.47,8.78-4.47,7.95,0,10.1,6.35,10.1,13.53v15.4h-8.23v-15.24c0-3.92-1.44-6.9-5.25-6.9s-5.41,3.04-5.41,6.96v15.18h-8.23V12.36Z"/>
+        <path d="M183.82,12.36h7.84v6.46h-7.84v13.25c0,1.21.5,2.48,2.1,2.48s2.15-1.33,2.15-2.65c0-.83-.22-1.99-.39-2.43h6.51c.5,1.05.66,2.37.66,3.37,0,4.2-2.76,8.45-9.44,8.45-4.97,0-9.83-1.77-9.83-9.99v-12.48h-4.25v-6.46h4.86l1.27-6.96h6.35v6.96Z"/>
+        <path d="M199,.76h8.23v15.46c2.37-3.31,5.35-4.47,8.78-4.47,7.95,0,10.1,6.35,10.1,13.53v15.4h-8.23v-15.24c0-3.92-1.44-6.9-5.24-6.9s-5.41,3.04-5.41,6.96v15.18h-8.23V.76Z"/>
+        <path d="M246.64,11.75c8.28,0,15.57,5.96,15.57,14.74s-7.29,14.8-15.57,14.8-15.57-5.91-15.57-14.8,7.34-14.74,15.57-14.74ZM246.64,34.22c4.08,0,7.56-3.31,7.56-7.73s-3.48-7.67-7.56-7.67-7.56,3.26-7.56,7.67,3.53,7.73,7.56,7.73Z"/>
+        <path d="M267.5,12.36h8.23v3.87c2.37-3.31,5.36-4.47,8.78-4.47,7.95,0,10.1,6.35,10.1,13.53v15.4h-8.23v-15.24c0-3.92-1.44-6.9-5.25-6.9s-5.41,3.04-5.41,6.96v15.18h-8.23V12.36Z"/>
+        <path d="M320.22,12.36h9.05l-18.33,41.24h-8.28l6.46-15.29-11.65-25.95h9.27l6.74,17.72,6.74-17.72Z"/>
+        <path d="M119.96,53.67c11.04,0,20.04,8.94,20.04,19.93s-9,19.93-20.04,19.93-20.09-8.94-20.09-19.93,9-19.93,20.09-19.93ZM119.96,85.69c6.35,0,11.59-5.02,11.59-12.09s-5.25-12.09-11.59-12.09-11.65,5.02-11.65,12.09,5.24,12.09,11.65,12.09Z"/>
+        <path d="M152.58,70.78c.94-5.13,5.3-6.79,7.78-6.79.94,0,1.21.05,2.1.22v8.12c-1.16-.28-2.65-.39-3.48-.39-3.09,0-6.18,1.82-6.18,5.58v15.4h-8.23v-28.32h8v6.18Z"/>
+        <path d="M179.35,63.99c2.93,0,6.74.61,11.59,4.2l-3.75,6.02c-2.76-2.48-6.02-2.82-7.45-2.82-4.8,0-8,3.04-8,7.34s3.2,7.34,8,7.34c1.44,0,4.69-.33,7.45-2.82l3.75,6.02c-4.86,3.59-8.67,4.2-11.59,4.2-9.72,0-15.84-6.35-15.84-14.74s6.13-14.74,15.84-14.74Z"/>
+        <path d="M235.82,92.92h-8.23v-3.86c-2.37,3.31-5.36,4.47-8.78,4.47-7.95,0-10.1-6.35-10.1-13.53v-15.4h8.23v15.24c0,3.92,1.44,6.9,5.24,6.9s5.41-3.04,5.41-6.96v-15.18h8.23v28.32Z"/>
+        <path d="M255.64,63.99c8.28,0,15.57,5.96,15.57,14.74s-7.29,14.8-15.57,14.8-15.57-5.91-15.57-14.8,7.34-14.74,15.57-14.74ZM255.64,86.46c4.08,0,7.56-3.31,7.56-7.73s-3.48-7.67-7.56-7.67-7.56,3.26-7.56,7.67,3.53,7.73,7.56,7.73Z"/>
+        <path d="M275.51,92.92v-39.91h8.23v39.91h-8.23Z"/>
+        <path d="M294.11,52.4c2.93,0,5.25,1.93,5.25,4.69s-2.32,4.58-5.25,4.58-5.19-1.88-5.19-4.58,2.21-4.69,5.19-4.69ZM289.91,92.92v-28.32h8.23v28.32h-8.23Z"/>
+        <g>
+          <path d="M197.31,49.47l.36-1.66c.28-1.27,2.1-1.27,2.38,0l.36,1.66c.35,1.58,1.58,2.81,3.15,3.15l1.66.36c1.27.28,1.27,2.1,0,2.38l-1.66.36c-1.58.35-2.81,1.58-3.15,3.15l-.36,1.66c-.28,1.27-2.1,1.27-2.38,0l-.36-1.66c-.35-1.58-1.58-2.81-3.15-3.15l-1.66-.36c-1.27-.28-1.27-2.1,0-2.38l1.66-.36c1.58-.35,2.81-1.58,3.15-3.15Z"/>
+          <path d="M202.99,64.79c0-.15-.12-.27-.27-.27h-7.71c-.15,0-.27.12-.27.27v3.97h8.25v-3.97Z"/>
+          <path d="M194.74,92.65c0,.15.12.27.27.27h7.71c.15,0,.27-.12.27-.27v-3.55h-8.25v3.55Z"/>
+          <rect x="194.74" y="70.61" width="8.25" height="16.64"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  </symbol>
+</svg>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="../" class="nav-logo" aria-label="Anthony Orciuoli home"><svg><use href="#amlogo"/></svg></a>
+    <div class="nav-links" id="navLinks">
+      <a href="../#gallery">Gallery</a>
+      <a href="../#reviews">Reviews</a>
+      <a href="../events/">Events</a>
+      <a href="../#contact">Contact</a>
+      <a href="./" aria-current="page">FAQ</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">☾</button>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<!-- FAQ -->
+<section class="block" id="faq">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Good to know</span>
+      <h2>Frequently Asked Questions</h2>
+      <div class="divider"></div>
+    </div>
+
+    <!-- EDIT: to add a question, copy one <details> block below and change the text.
+         Lines containing "EDIT:" are placeholders for Anthony to fill in. -->
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>How do you pronounce your last name?</summary>
+        <div class="faq-answer"><p>"Or-Chee-Oh-Lee"</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What is your rate?</summary>
+        <div class="faq-answer"><p>My rate starts at $350 for most events. The cost will vary depending on the length of the performance, the type of show, the number of guests, and the location. 
+          <br>
+          <br>
+          I am happy to work with your budget and needs for your event to provide a quote that is competitive and fair so feel free to reach out via email!
+        </p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Do you require a deposit?</summary>
+        <div class="faq-answer"><p>I generally ask for a deposit of half of the total cost to hold the date. This can be paid alone or as part of paying in full. 
+        <br>
+        <br>
+        The remaining balance can be paid any time before I physically leave the event. If paid ahead of time, this is fully refundable as long as you let me know at least 48 hours before the event.
+        <br>
+        <br>
+        Some people prefer to get it over with ahead of time and pay in full but some people have concerns about paying for a service before they've received it so I try to accommodate whatever you are comfortable with.
+        </p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do I pay you?</summary>
+        <div class="faq-answer"><p>I'm able to take any payment method you prefer. That includes Zelle, Apple Pay, Venmo, Paypal, Cashapp, cash, or a check.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Do you do kids' shows or birthdays?</summary>
+        <div class="faq-answer"><p>All of my performances are family friendly, so kids are always welcome in the audience. 
+          <br>
+          <br>
+          That said, a show built specifically for young children is not where my strengths lie.
+          <br>
+          <br>
+          If that's what you're looking for, I'd be happy to point you toward some other great kids' entertainers.
+        </p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Do you do funerals?</summary>
+        <div class="faq-answer"><p>Believe it or not, I have done one before and would do it again. Just send me a message!</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Where can I learn magic?</summary>
+        <div class="faq-answer"><p>Send me an email and I'll send you some resources to get started!</p></div>
+      </details>
+
+    </div>
+    <div style="text-align:center; margin-top:44px">
+      <a href="../#contact" class="btn btn-primary">Still have a question? Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-bottom">
+      <div class="footer-logo"><svg><use href="#amlogo"/></svg></div>
+      <p>&copy; <span id="yr"></span> Anthony Orciuoli · Will Wonders Never Cease</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // ── THEME ─────────────────────────────────────────────────────────────────
+  const themeBtn = document.getElementById('themeBtn');
+  let theme = 'light';
+  function applyTheme(t) {
+    theme = t;
+    document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+    themeBtn.textContent = t === 'dark' ? '☀' : '☾';
+  }
+  applyTheme(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  themeBtn.addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark'));
+
+  // ── MOBILE MENU ─────────────────────────────────────────────────────────────
+  const navLinks = document.getElementById('navLinks');
+  document.getElementById('menuToggle').addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
